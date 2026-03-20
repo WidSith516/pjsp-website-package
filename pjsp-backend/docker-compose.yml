@@ -1,0 +1,13 @@
+services:
+  db:
+    image: postgres:15
+    container_name: pjsp-postgres
+    environment:
+      POSTGRES_DB: pjsp_db
+      POSTGRES_USER: pjsp_user
+      POSTGRES_PASSWORD: pjsp_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./db-data:/var/lib/postgresql/data
+    restart: unless-stopped

@@ -1,0 +1,26 @@
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+
+from .config import get_settings
+from .routers import auth, wiki, clues, health
+
+
+settings = get_settings()
+
+app = FastAPI(title="PJSP Backend API")
+
+origins = [origin.strip() for origin in settings.allowed_origins.split(",") if origin.strip()]
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=origins or ["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+app.include_router(health.router, prefix="/api")
+app.include_router(auth.router, prefix="/api")
+app.include_router(wiki.router, prefix="/api")
+app.include_router(clues.router, prefix="/api")
+
